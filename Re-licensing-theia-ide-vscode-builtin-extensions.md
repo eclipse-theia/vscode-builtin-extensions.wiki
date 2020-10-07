@@ -28,17 +28,21 @@ $ git shortlog -sne
 
 ## Contributors from TypeFox, Ericsson
 
-We assume that the copyright of work done by people employed by TypeFox, Ericsson, Red Hat and EclipseSource is owned by the respective company. As copyright owners, these companies need to approve the re-licensing.
+We assume that the copyright of work done by people employed by TypeFox and Ericsson is owned by the respective company. As copyright owners, these companies need to approve the re-licensing.
 
-Ericsson:
+### Ericsson:
 
 - Marc Dumais <marcdumais-work@users.noreply.github.com>, Marc Dumais <marc.dumais@ericsson.com>
+  - [see contributions](https://github.com/theia-ide/vscode-builtin-extensions/commits?author=marcdumais-work)
 - Vincent Fugnitto <vincent.fugnitto@ericsson.com>
+  - [see contributions](https://github.com/theia-ide/vscode-builtin-extensions/commits?author=vince-fugnitto)
 
-Typefox:
+### Typefox:
 
 - Anton Kosyakov <anton.kosyakov@typefox.io>
+  - [see contributions](https://github.com/theia-ide/vscode-builtin-extensions/commits?author=akosyakov)
 - Sven Efftinge <sven.efftinge@typefox.io>
+  - [see contributions](https://github.com/theia-ide/vscode-builtin-extensions/commits?author=svenefftinge)
 
 ## Obtaining permission to re-license contributions
 
