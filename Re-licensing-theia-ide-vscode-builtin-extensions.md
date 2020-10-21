@@ -48,18 +48,9 @@ We assume that the copyright of work done by people employed by TypeFox and Eric
 
 For this repo, all contributions came from TypeFox and Ericsson. We will try to get approval from the proper authorities within these companies.
 
-Emails sent:
-
-- 
-
-Permission pending:
-
-
 Permission obtained:
 
 - **TypeFox**: permission for all contribution made in its name
 - **Ericsson**: permission for all contribution made in its name
-
-Permission denied:
 
 
