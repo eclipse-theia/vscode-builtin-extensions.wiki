@@ -54,12 +54,12 @@ Emails sent:
 
 Permission pending:
 
-- **TypeFox**: permission for all contribution made in its name
-- **Ericsson**: permission for all contribution made in its name
 
 Permission obtained:
 
+- **TypeFox**: permission for all contribution made in its name
+- **Ericsson**: permission for all contribution made in its name
+
 Permission denied:
 
-- none yet
 
