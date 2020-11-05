@@ -53,4 +53,4 @@ Permission obtained:
 - **TypeFox**: permission for all contribution made in its name
 - **Ericsson**: permission for all contribution made in its name
 
-
+Permissions obtained, we done here!
