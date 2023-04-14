@@ -9,6 +9,7 @@ https://github.com/microsoft/vscode/tree/main/extensions
 They are built along and packaged, in the Visual Studio Code product as well as in products based on `Code OSS` and derivatives such as [VSCodium](https://github.com/VSCodium/vscodium). The built-in extensions are distributed as a part of their IDE product and are not made available separately, e.g. on the Visual Studio Marketplace. 
 
 ## Using the built-ins in Theia-based applications
+See also: [Consuming Builtin and External VS Code Extensions](https://github.com/eclipse-theia/theia/wiki/Consuming-Builtin-and-External-VS-Code-Extensions)
 
 In Theia-based application, there is a need to obtain some or all of the builtin extensions, ideally matching the version that the current application supports (i.e. vscode extensions API version that the underlying Theia version supports). The IDE author can include all built-in extensions by using the extension pack we publish along the extensions. Or they can curate the exact list of built-ins they want, and let the user install more later if needed. In theory they could decide to bundle no built-ins at all, if that fits their purpose.
 
