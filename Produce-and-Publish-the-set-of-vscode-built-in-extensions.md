@@ -1,5 +1,26 @@
 
 ## The "builtins" - What are they?
+The "builtins", "built-ins" or "vscode builtin extensions" are a set of extensions that reside in the public [vscode repository](https://github.com/microsoft/vscode). Some of them provide the means to perform rule-based syntax highlighting, for code of a particular programming language. Others will provide advanced language support for a given language, including a Language Server, debug adapter, command/tasks contributions and more. Finally, some will provide potentially useful features, like various themes. 
+
+Every sub-folder is one built-in vscode extension:
+
+https://github.com/microsoft/vscode/tree/main/extensions
+
+They are built along and packaged, in the Visual Studio Code product as well as in products based on `Code OSS` and derivatives such as [VSCodium](https://github.com/VSCodium/vscodium). The built-in extensions are distributed as a part of their IDE product and are not made available separately, e.g. on the Visual Studio Marketplace. 
+
+## Using the built-ins in Theia-based applications
+
+In Theia-based application, there is a need to obtain some or all of the builtin extensions, ideally matching the version that the current application supports (i.e. vscode extensions API version that the underlying Theia version supports). The IDE author can include all built-in extensions by using the extension pack we publish along the extensions. Or they can curate the exact list of built-ins they want, and let the user install more later if needed. In theory they could decide to bundle no built-ins at all, if that fits their purpose.
+
+In the Theia application's `package.json`, in section `"theiaPlugins"`. Here's what it looks like in the example Theia application:
+```package.json
+theiaPlugins": {
+    "vscode.markdown-language-features": "https://open-vsx.org/api/vscode/markdown-language-features/1.64.2/file/vscode.markdown-language-features-1.64.2.vsix",
+    "eclipse-theia.builtin-extension-pack": "https://open-vsx.org/api/eclipse-theia/builtin-extension-pack/1.70.2/file/eclipse-theia.builtin-extension-pack-1.70.2.vsix",
+    "EditorConfig.EditorConfig": "https://open-vsx.org/api/EditorConfig/EditorConfig/0.14.4/file/EditorConfig.EditorConfig-0.14.4.vsix",
+    "dbaeumer.vscode-eslint": "https://open-vsx.org/api/dbaeumer/vscode-eslint/2.1.20/file/dbaeumer.vscode-eslint-2.1.20.vsix"
+  },
+```
 
 ## Producing
 
