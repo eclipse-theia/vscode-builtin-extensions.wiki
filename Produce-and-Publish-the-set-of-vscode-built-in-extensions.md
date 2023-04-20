@@ -2,7 +2,7 @@
 ## The "builtin extensions" - What are they?
 The "builtins", "built-ins" or "vscode builtin extensions" are a set of extensions that whose code resides in the public [vscode repository](https://github.com/microsoft/vscode). Some contain no code as such and contribute the means to perform static rule-based syntax highlighting (through contributing a TextMate grammar) and sometimes also some code snippets, for a particular programming language. E.g. `vscode.bat`, `vscode.javascript`. A few built-in extensions contribute advanced language support for a given language, including a Language Server, a debug adapter, command/tasks contributions and more. e.g. `vscode.typescript-language-features`, `vscode.markdown-language-features`, `vscode.html-language-features`, 'vscode.json-language-features'. Finally, some built-ins contribute misc potentially useful features, like various themes, integration to a 3PP services like `vscode.github*` and more. 
 
-Every sub-folder of `vscode/extensions/` is one built-in vscode extension (with a couple of exceptions like `node_modules` after a build:
+Every sub-folder of `vscode/extensions/` is one built-in vscode extension (with a couple of exceptions like `node_modules` after a build):
 
 https://github.com/microsoft/vscode/tree/main/extensions
 
@@ -107,8 +107,12 @@ html-1.72.1.vsix                        razor-1.72.1.vsix
 ```
 
 ## Local testing
-This section assumes you have a local clone of the [main Theia repo](https://github.com/eclipse-theia/theia). 
-If required, step the supported vscode API in file `dev-packages/application-package/src/api.ts`. Luckyly I did nmot need to do so in this case:
+This section assumes you have a local clone of the [main Theia repo](https://github.com/eclipse-theia/theia).
+```bash
+cd theia   # go in the theia main git repository folder
+```
+
+If required, step the supported vscode API in file `dev-packages/application-package/src/api.ts`. Luckily, it did not need to be done in this case:
 ```typescript
 /**
  * The default supported API version the framework supports.
@@ -117,24 +121,25 @@ If required, step the supported vscode API in file `dev-packages/application-pac
 export const DEFAULT_SUPPORTED_API_VERSION = '1.72.2';
 ```
 
-Build the example application:
+Clean-build the example application:
 ```
+git clean -ffdx
 yarn && yarn browser build
 ```
 
-If already present, delete folder `plugins`. We will use the builtins we built
+If already present, delete folder `plugins`. We will instead use the builtins we previously built
 ```bash
 rm -rf plugins
 mkdir plugins
 ```
 
-Copy the builtin extensions in Theia's `plugins` folder.
+Copy the builtin extensions we produced, to Theia's `plugins` folder.
 ```bash
 cd vscode-builtin-extensions # back to vscode-builtin0-extensions repo
 cp -a dist/* ../theia/plugins   # adjust according to where your theia folder resides
 ```
 
-Get rid of a few that will interfere with testing (note: we keep these extensions where they were generated, but remove them from our test Theia application):
+Get rid of a few builtins that will interfere with testing (note: we keep these extensions where they were generated, but remove them from our test Theia application):
 ```
 cd theia  # back to theia repo
 rm -rf plugins/ipynb-*
@@ -182,6 +187,7 @@ yarn browser start
 - [ ] quick TypeScript test
 - [ ] quick JSON test
 - [ ] quick X test
+- [ ] Submit PR for current builtins versions for review and merge. 
 
 Register issues for problems found. Some problems may require changing how we build or package, in which case a fix would be made on `vscode-builtin-extensions` as part of the ongoing release PR. If the issue is with the upstream Theia repo, we open the issue there. 
 
@@ -189,9 +195,48 @@ When testing buitins 1.72.2, we found the following:
 - [RangeError: Maximum call stack size exceeded with recent vscode.html builtin extension #12434 ](https://github.com/eclipse-theia/theia/issues/12434)
 - [[vscode.markdown-language-features][proposed API] languages.registerDocumentPasteEditProvider is not a function](https://github.com/eclipse-theia/theia/issues/12430)
 
-Once confident that the new set of builtins do not have obvious issues, you can proceed with publishing them to `open-vsx.org`
+Once you are confident that the new set of builtins do not have obvious issues, you can proceed with publishing them to `open-vsx.org`. It's ok if there are issues that will later be fixed in Theia - older version of the builtin can be temporarily used instead in most cases.
+
+Commit your changes:
+```bash
+cd vscode-builtin-extensions # back to vscode-builtin0-extensions repo
+git branch  # confirm you are in the "version" branch, e.g. "1.72.2"
+# add any file you modified and commit
+git add vscode/   # the change in checked-out version of the vscode git sub-module
+git commit -s -m "changes for builtins v1.72.2"
+git push origin 1.72.2 # from there,  create a PR.
+```
 
 ## Publishing to openvsx.org
+Publishing is done using GitHub Actions. In the `vscode-builtin-extensions` repo, a publish token for `open-vsx.org` has been set, that can be used to publish under the identity of the openvsx publish bot. This means that we need to automatically obtain the extensions to publish, without manual intervention on our part.
+
+Our GitHub workflow is aware of two "magic" git branches, that we use to publish: 
+- [ovsx-publish](https://github.com/eclipse-theia/vscode-builtin-extensions/blob/master/.github/workflows/publish-vsx-specific-latest.yml#L5)
+- [ovsx-publish-next](https://github.com/eclipse-theia/vscode-builtin-extensions/blob/master/.github/workflows/publish-vsx-specific-next.yml#L5)
+
+They are respectively used to trigger the run of a workflow that will attempt to publish a "latest" or "next" version of the built-ins set. 
+
+If required, update the relevant GitHub workflow. In this case, `vscode-builtin-extensions/.github/workflows/publish-vsx-specific-latest.yml`
+For example if a new node version is required to build, update that. If the build/packaging procedure changes, reflect the change in the workflow(s). You may want to include these changes in your PR under review. 
+
+```bash
+git checkout 1.72.2
+git branch -D ovsx-publish  # if the branch already exists
+git branch ovsx-publish
+git checkout ovsx-publish
+```
+
+When ready, push the branch to the upstream repo: this will trigger an attempt at building and publishing the builtins:
+note: this requires write permission in upstream repo, i.e. being a committer
+```bash
+git checkout ovsx-publish
+git push origin ovsx-publish 
+# if will probably fail because we already have an old version on that branch upstream. Use the force:
+git push -f origin ovsx-publish 
+```
+Go in the "Actions" tab to follow the publishing:
+https://github.com/eclipse-theia/vscode-builtin-extensions/actions
+
 
 ## 3PP IP / Security
 
