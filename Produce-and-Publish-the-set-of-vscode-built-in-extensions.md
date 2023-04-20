@@ -186,12 +186,12 @@ yarn browser start
 - [ ] Observe backend log for new exceptions, specially during activation of builtin extensions
 - [ ] quick TypeScript test
 - [ ] quick JSON test
-- [ ] quick X test
+- [ ] quick git test
 - [ ] Submit PR for current builtins versions for review and merge. 
 
 Register issues for problems found. Some problems may require changing how we build or package, in which case a fix would be made on `vscode-builtin-extensions` as part of the ongoing release PR. If the issue is with the upstream Theia repo, we open the issue there. 
 
-When testing buitins 1.72.2, we found the following:
+While testing buitins 1.72.2, we found the following:
 - [RangeError: Maximum call stack size exceeded with recent vscode.html builtin extension #12434 ](https://github.com/eclipse-theia/theia/issues/12434)
 - [[vscode.markdown-language-features][proposed API] languages.registerDocumentPasteEditProvider is not a function](https://github.com/eclipse-theia/theia/issues/12430)
 
@@ -209,6 +209,8 @@ git push origin 1.72.2 # from there,  create a PR.
 
 ## Publishing to openvsx.org
 Publishing is done using GitHub Actions. In the `vscode-builtin-extensions` repo, a publish token for `open-vsx.org` has been set, that can be used to publish under the identity of the openvsx publish bot. This means that we need to automatically obtain the extensions to publish, without manual intervention on our part.
+
+__Before publishing:__ Make sure that you have cleared the 3PP dependencies from the Licenses aspect: https://github.com/eclipse-theia/vscode-builtin-extensions/wiki/Produce-and-Publish-the-set-of-vscode-built-in-extensions/#3pp-license-check
 
 Our GitHub workflow is aware of two "magic" git branches, that we use to publish: 
 - [ovsx-publish](https://github.com/eclipse-theia/vscode-builtin-extensions/blob/master/.github/workflows/publish-vsx-specific-latest.yml#L5)
