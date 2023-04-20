@@ -1,19 +1,19 @@
 
-## The "builtins" - What are they?
-The "builtins", "built-ins" or "vscode builtin extensions" are a set of extensions that reside in the public [vscode repository](https://github.com/microsoft/vscode). Some of them provide the means to perform rule-based syntax highlighting, for code of a particular programming language. Others will provide advanced language support for a given language, including a Language Server, debug adapter, command/tasks contributions and more. Finally, some will provide potentially useful features, like various themes. 
+## The "builtin extensions" - What are they?
+The "builtins", "built-ins" or "vscode builtin extensions" are a set of extensions that whose code resides in the public [vscode repository](https://github.com/microsoft/vscode). Some contain no code as such and contribute the means to perform static rule-based syntax highlighting (through contributing a TextMate grammar) and sometimes also some code snippets, for a particular programming language. E.g. `vscode.bat`, `vscode.javascript`. A few built-in extensions contribute advanced language support for a given language, including a Language Server, a debug adapter, command/tasks contributions and more. e.g. `vscode.typescript-language-features`, `vscode.markdown-language-features`, `vscode.html-language-features`, 'vscode.json-language-features'. Finally, some built-ins contribute misc potentially useful features, like various themes, integration to a 3PP services like `vscode.github*` and more. 
 
-Every sub-folder is one built-in vscode extension:
+Every sub-folder of `vscode/extensions/` is one built-in vscode extension (with a couple of exceptions like `node_modules` after a build:
 
 https://github.com/microsoft/vscode/tree/main/extensions
 
-They are built along and packaged, in the Visual Studio Code product as well as in products based on `Code OSS` and derivatives such as [VSCodium](https://github.com/VSCodium/vscodium). The built-in extensions are distributed as a part of their IDE product and are not made available separately, e.g. on the Visual Studio Marketplace. 
+They are built along and packaged as a group (not individual `.vsix`), in the Visual Studio Code product as well as in products based on `Code OSS` and derivatives such as [VSCodium](https://github.com/VSCodium/vscodium). The built-in extensions are distributed as a part of their IDE product and are not made available separately, e.g. on the Visual Studio Marketplace. 
 
 ## Using the built-ins in Theia-based applications
 See also: [Consuming Builtin and External VS Code Extensions](https://github.com/eclipse-theia/theia/wiki/Consuming-Builtin-and-External-VS-Code-Extensions)
 
-In Theia-based application, there is a need to obtain some or all of the builtin extensions, ideally matching the version that the current application supports (i.e. vscode extensions API version that the underlying Theia version supports). The IDE author can include all built-in extensions by using the extension pack we publish along the extensions. Or they can curate the exact list of built-ins they want, and let the user install more later if needed. In theory they could decide to bundle no built-ins at all, if that fits their purpose.
+In Theia-based application, there is often a need for the features provided by various built-ins. To obtain some or all of the builtin extensions, the IDE author can include all built-in extensions by adding to the app's `package.json`, the URL of one of our [builtins extension pack - open-vsx.org](https://open-vsx.org/extension/eclipse-theia/builtin-extension-pack), produced and published alongside the builtin extensions. It's possible to exclude unwanted extensions, referenced by the pack, by adding them to the `theiaPluginsExcludeIds` list.  It's also possible to curate the exact list of wanted built-ins and add them individually to the application's `package.json` and let the user install more later if needed. In theory they could decide to bundle no built-ins at all, if that fits their purpose.
 
-In the Theia application's `package.json`, in section `"theiaPlugins"`. Here's what it looks like in the example Theia application:
+From the example Theia application, in section `"theiaPlugins"`:
 ```package.json
 theiaPlugins": {
     "vscode.markdown-language-features": "https://open-vsx.org/api/vscode/markdown-language-features/1.64.2/file/vscode.markdown-language-features-1.64.2.vsix",
@@ -22,6 +22,22 @@ theiaPlugins": {
     "dbaeumer.vscode-eslint": "https://open-vsx.org/api/dbaeumer/vscode-eslint/2.1.20/file/dbaeumer.vscode-eslint-2.1.20.vsix"
   },
 ```
+
+How to exclude certain pack extensions:
+```
+"theiaPluginsExcludeIds": [
+    "ms-vscode.js-debug-companion",
+    "vscode.extension-editing",
+    "vscode.git",
+    "vscode.git-base",
+    "vscode.github",
+    "vscode.github-authentication",
+    "vscode.ipynb",
+    "vscode.microsoft-authentication",
+    "ms-vscode.references-view"
+  ]
+```
+
 
 ## Producing
 
