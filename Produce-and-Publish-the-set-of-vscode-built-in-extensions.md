@@ -183,6 +183,12 @@ yarn browser start
 - [ ] quick JSON test
 - [ ] quick X test
 
+Register issues for problems found. Some problems may require changing how we build or package, in which case a fix would be made on `vscode-builtin-extensions` as part of the ongoing release PR. If the issue is with the upstream Theia repo, we open the issue there. 
+
+When testing buitins 1.72.2, we found the following:
+- [RangeError: Maximum call stack size exceeded with recent vscode.html builtin extension #12434 ](https://github.com/eclipse-theia/theia/issues/12434)
+- [[vscode.markdown-language-features][proposed API] languages.registerDocumentPasteEditProvider is not a function](https://github.com/eclipse-theia/theia/issues/12430)
+
 Once confident that the new set of builtins do not have obvious issues, you can proceed with publishing them to `open-vsx.org`
 
 ## Publishing to openvsx.org
