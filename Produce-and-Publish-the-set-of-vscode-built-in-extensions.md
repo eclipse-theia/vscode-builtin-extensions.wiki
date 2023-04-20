@@ -41,6 +41,150 @@ How to exclude certain pack extensions:
 
 ## Producing
 
+Start with the latest master state:
+```bash
+cd vscode-builtin-extensions
+git clean -ffdx
+git checkout master
+git pull origin master
+```
+
+Create a branch for the vscode builtins you intend to build/publish:
+```bash
+BIVERSION="1.72.2" # for example
+git branch $BIVERSION
+git checkout $BIVERSION
+```
+Checkout `vscode` git submodule at wanted version
+```bash
+git submodule init
+git submodule update
+cd vscode
+git chean -ffdx
+git checkout $BIVERSION
+cd ..
+```
+Build the built-ins, package them as .vsix and generate an extension pack:
+```bash
+yarn && yarn build:extensions 
+
+# proceed if everything built correctly
+yarn package-vsix:latest && yarn create-extension-pack:latest
+```
+
+The extensions, including the pack, will be under folder `dist`, each packaged as a `.vsix` file. 
+```bash
+vscode-builtin-extensions$ ls dist/
+bat-1.72.1.vsix                         html-language-features-1.72.1.vsix      references-view-1.72.1.vsix
+builtin-extension-pack-1.72.1.vsix      ini-1.72.1.vsix                         restructuredtext-1.72.1.vsix
+builtin-notebook-renderers-1.72.1.vsix  ipynb-1.72.1.vsix                       ruby-1.72.1.vsix
+clojure-1.72.1.vsix                     jake-1.72.1.vsix                        rust-1.72.1.vsix
+coffeescript-1.72.1.vsix                java-1.72.1.vsix                        scss-1.72.1.vsix
+configuration-editing-1.72.1.vsix       javascript-1.72.1.vsix                  search-result-1.72.1.vsix
+cpp-1.72.1.vsix                         json-1.72.1.vsix                        shaderlab-1.72.1.vsix
+csharp-1.72.1.vsix                      json-language-features-1.72.1.vsix      shellscript-1.72.1.vsix
+css-1.72.1.vsix                         julia-1.72.1.vsix                       simple-browser-1.72.1.vsix
+css-language-features-1.72.1.vsix       latex-1.72.1.vsix                       sql-1.72.1.vsix
+dart-1.72.1.vsix                        less-1.72.1.vsix                        swift-1.72.1.vsix
+debug-auto-launch-1.72.1.vsix           log-1.72.1.vsix                         theme-abyss-1.72.1.vsix
+debug-server-ready-1.72.1.vsix          lua-1.72.1.vsix                         theme-defaults-1.72.1.vsix
+diff-1.72.1.vsix                        make-1.72.1.vsix                        theme-kimbie-dark-1.72.1.vsix
+docker-1.72.1.vsix                      markdown-1.72.1.vsix                    theme-monokai-1.72.1.vsix
+emmet-1.72.1.vsix                       markdown-language-features-1.72.1.vsix  theme-monokai-dimmed-1.72.1.vsix
+extension-editing-1.72.1.vsix           markdown-math-1.72.1.vsix               theme-quietlight-1.72.1.vsix
+fsharp-1.72.1.vsix                      media-preview-1.72.1.vsix               theme-red-1.72.1.vsix
+git-1.72.1.vsix                         merge-conflict-1.72.1.vsix              theme-solarized-dark-1.72.1.vsix
+git-base-1.72.1.vsix                    npm-1.72.1.vsix                         theme-solarized-light-1.72.1.vsix
+github-1.72.1.vsix                      objective-c-1.72.1.vsix                 theme-tomorrow-night-blue-1.72.1.vsix
+github-authentication-1.72.1.vsix       perl-1.72.1.vsix                        typescript-1.72.1.vsix
+go-1.72.1.vsix                          php-1.72.1.vsix                         typescript-language-features-1.72.1.vsix
+groovy-1.72.1.vsix                      php-language-features-1.72.1.vsix       vb-1.72.1.vsix
+grunt-1.72.1.vsix                       powershell-1.72.1.vsix                  vscode-theme-seti-1.72.1.vsix
+gulp-1.72.1.vsix                        pug-1.72.1.vsix                         xml-1.72.1.vsix
+handlebars-1.72.1.vsix                  python-1.72.1.vsix                      yaml-1.72.1.vsix
+hlsl-1.72.1.vsix                        r-1.72.1.vsix
+html-1.72.1.vsix                        razor-1.72.1.vsix
+```
+
+## Local testing
+This section assumes you have a local clone of the [main Theia repo](https://github.com/eclipse-theia/theia). 
+If required, step the supported vscode API in file `dev-packages/application-package/src/api.ts`. Luckyly I did nmot need to do so in this case:
+```typescript
+/**
+ * The default supported API version the framework supports.
+ * The version should be in the format `x.y.z`.
+ */
+export const DEFAULT_SUPPORTED_API_VERSION = '1.72.2';
+```
+
+Build the example application:
+```
+yarn && yarn browser build
+```
+
+If already present, delete folder `plugins`. We will use the builtins we built
+```bash
+rm -rf plugins
+mkdir plugins
+```
+
+Copy the builtin extensions in Theia's `plugins` folder.
+```bash
+cd vscode-builtin-extensions # back to vscode-builtin0-extensions repo
+cp -a dist/* ../theia/plugins   # adjust according to where your theia folder resides
+```
+
+Get rid of a few that will interfere with testing (note: we keep these extensions where they were generated, but remove them from our test Theia application):
+```
+cd theia  # back to theia repo
+rm -rf plugins/ipynb-*
+rm -rf plugins/extension-editing-*
+rm -rf plugins/github-*
+```
+
+To test vscode builtin git, we need to remove the Theia-specific git extension from the example application:
+```diff
+theia$ git diff
+diff --git a/examples/browser/package.json b/examples/browser/package.json
+index da42a2b6004..f5f52d7ffcd 100644
+--- a/examples/browser/package.json
++++ b/examples/browser/package.json
+@@ -25,7 +25,6 @@
+     "@theia/file-search": "1.36.0",
+     "@theia/filesystem": "1.36.0",
+     "@theia/getting-started": "1.36.0",
+-    "@theia/git": "1.36.0",
+     "@theia/keymaps": "1.36.0",
+     "@theia/markers": "1.36.0",
+     "@theia/memory-inspector": "1.36.0",
+diff --git a/examples/electron/package.json b/examples/electron/package.json
+index 1f81d6076c6..35d1b6d927c 100644
+--- a/examples/electron/package.json
++++ b/examples/electron/package.json
+@@ -27,7 +27,6 @@
+     "@theia/file-search": "1.36.0",
+     "@theia/filesystem": "1.36.0",
+     "@theia/getting-started": "1.36.0",
+-    "@theia/git": "1.36.0",
+     "@theia/keymaps": "1.36.0",
+     "@theia/markers": "1.36.0",
+     "@theia/memory-inspector": "1.36.0",
+```
+
+Re-build and start the example application (e.g. the browser version):
+```bash
+yarn && yarn browser build
+yarn browser start
+```
+
+- [ ] Connect to `localhost:3000` with a browser
+- [ ] Observe backend log for new exceptions, specially during activation of builtin extensions
+- [ ] quick TypeScript test
+- [ ] quick JSON test
+- [ ] quick X test
+
+Once confident that the new set of builtins do not have obvious issues, you can proceed with publishing them to `open-vsx.org`
+
 ## Publishing to openvsx.org
 
 ## 3PP IP / Security
