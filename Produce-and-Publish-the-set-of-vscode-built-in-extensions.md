@@ -41,7 +41,21 @@ How to exclude certain pack extensions:
 ## 3PP IP / Security
 
 ### 3PP License Check
-Eclipse Theia is an Eclipse Foundation project, we follow the Foundation's IP process regarding 3PPs (runtime dependencies as well as "build and test" dependencies, obtained from the public `npm` registry). See the Eclipse Foundation [Project Handbook IP section](https://www.eclipse.org/projects/handbook/#ip) for more details. We use [dash-licenses](https://github.com/eclipse/dash-licenses) to obtain (mostly) automated approval for the 3PP dependencies used to build the built-in extensions. This is done manually ATM, documented in details [here](https://github.com/eclipse-theia/vscode-builtin-extensions/blob/master/README-3PP-LICENSE-CHECK-AND-AUDIT.md#3pp-license-check-builtins)
+Eclipse Theia is an Eclipse Foundation project, we follow the Foundation's IP process regarding 3PPs (runtime dependencies as well as "build and test" dependencies, obtained from the public `npm` registry). See the Eclipse Foundation [Project Handbook IP section](https://www.eclipse.org/projects/handbook/#ip) for more details. We use [dash-licenses](https://github.com/eclipse/dash-licenses) to obtain (mostly) automated approval for the 3PP dependencies used to build the built-in extensions. 
+
+For any new version of the built-in extensions we want to produce and publish, we:
+- open an IP Check ticket on the Eclipse Foundation Gitlab, attach the source code of all the extension we use
+- Run the 3PP License check[*] on that version of the built-ins, automatically open IP tickets for new found dependencies of unclear license. 
+See below for more details about these tickets
+
+When all tickets have been approved, we can proceed with publishing the new version.
+
+[*] details [here](https://github.com/eclipse-theia/vscode-builtin-extensions/blob/master/README-3PP-LICENSE-CHECK-AND-AUDIT.md#3pp-license-check-builtins)
+
+#### Details: IP Check ticket for a new version of the built-ins
+
+
+#### Details: IP Check tickets automatically opened by dash-licenses
 
 
 ### 3PP Vulnerability Audit
