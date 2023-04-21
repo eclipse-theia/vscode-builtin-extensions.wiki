@@ -52,6 +52,21 @@ When all tickets have been approved, we can proceed with publishing the new vers
 
 [*] details [here](https://github.com/eclipse-theia/vscode-builtin-extensions/blob/master/README-3PP-LICENSE-CHECK-AND-AUDIT.md#3pp-license-check-builtins)
 
+#### 3PP License check using `dash-licenses`
+
+Result: 2 dependencies came-up 
+```
+npm/npmjs/-/jschardet/3.0.0, LGPL-2.1 AND LGPL-2.1+, restricted, clearlydefined
+npm/npmjs/@octokit/openapi-types/13.6.0, MIT, restricted, clearlydefined
+```
+```bash
+vscode-builtin-extensions$ export DASH_LICENSES_TOKEN=<token>
+vscode-builtin-extensions$ find vscode/extensions -name yarn.lock ! -path '*node_modules*' -exec bash -c "cd \`dirname {}\` && pwd && java -jar $DASH_LICENSES_JAR yarn.lock -timeout 120 -batch 20 -summary ./summary.txt -review -token $DASH_LICENSES_TOKEN -project ecd.theia" \;/home/lmcmcds/marc/vscode-builtin-extensions/vscode/extensions/hlsl
+```
+
+One ticket was opened by dash-licenses: 
+["npm/npmjs/@octokit/openapi-types/13.6.0"](https://gitlab.eclipse.org/eclipsefdn/emo-team/iplab/-/issues/7921)
+
 #### Details: IP Check ticket for a new version of the built-ins
 
 
