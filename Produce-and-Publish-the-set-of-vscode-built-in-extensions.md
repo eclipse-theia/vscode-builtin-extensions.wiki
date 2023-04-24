@@ -1,11 +1,14 @@
-## The "builtin extensions" - What are they?
-The "builtins", "built-ins" or "vscode builtin extensions" are a set of extensions that whose code resides in the public [vscode repository](https://github.com/microsoft/vscode). Some contain no code as such and contribute the means to perform static rule-based syntax highlighting (through contributing a TextMate grammar) and sometimes also some code snippets, for a particular programming language. E.g. `vscode.bat`, `vscode.javascript`. A few built-in extensions contribute advanced language support for a given language, including a Language Server, a debug adapter, command/tasks contributions and more. e.g. `vscode.typescript-language-features`, `vscode.markdown-language-features`, `vscode.html-language-features`, 'vscode.json-language-features'. Finally, some built-ins contribute misc potentially useful features, like various themes, integration to a 3PP services like `vscode.github*` and more. 
+## The "vscode built-in extensions" - What are they?
+The "vscode builtins", "vscode built-ins" or "vscode built-in extensions" are a set of extensions whose code resides in the public [vscode repository](https://github.com/microsoft/vscode). They are built along and bundled as a group, in the Visual Studio Code product as well as in products based on `Code OSS` and derivatives such as [VSCodium](https://github.com/VSCodium/vscodium). As such, they are not made available as individual '.vsix` packages, for use in other IDE applications, outside of the `vscode` family. This is why we have this repo here - to build, package and individually publish, the various built-in extensions.
+
+### Types of built-ins
+Some built-in extensions have no source code as such, and contribute the means to perform static rule-based syntax highlighting, through a TextMate grammar, and sometimes also some code snippets, for a particular programming language. E.g. `vscode.bat`, `vscode.javascript`. 
+
+A few built-in extensions contribute advanced language support for a given language, including a Language Server, a debug adapter, command/tasks contributions and more. e.g. `vscode.typescript-language-features`, `vscode.markdown-language-features`, `vscode.html-language-features`, 'vscode.json-language-features'. Finally, some built-ins contribute misc potentially useful features, like various themes, integration to a 3PP services like `vscode.github*` and more. 
 
 Every sub-folder of `vscode/extensions/` is one built-in vscode extension (with a couple of exceptions like `node_modules` after a build):
 
 https://github.com/microsoft/vscode/tree/main/extensions
-
-They are built along and packaged as a group (not individual `.vsix`), in the Visual Studio Code product as well as in products based on `Code OSS` and derivatives such as [VSCodium](https://github.com/VSCodium/vscodium). The built-in extensions are distributed as a part of their IDE product and are not made available separately, e.g. on the Visual Studio Marketplace. 
 
 ## Using the built-ins in Theia-based applications
 See also: [Consuming Builtin and External VS Code Extensions](https://github.com/eclipse-theia/theia/wiki/Consuming-Builtin-and-External-VS-Code-Extensions)
