@@ -45,7 +45,6 @@ How to exclude certain pack extensions:
   ]
 ```
 
-
 ## 3PP IP / Security
 
 ### 3PP License Check
@@ -76,6 +75,46 @@ One ticket was opened by dash-licenses:
 ["npm/npmjs/@octokit/openapi-types/13.6.0"](https://gitlab.eclipse.org/eclipsefdn/emo-team/iplab/-/issues/7921)
 
 #### Details: IP Check ticket for a new version of the built-ins
+
+Open a ticket towards the Eclipse Foundation IP Team [here (gitlab.eclipse.org)](https://gitlab.eclipse.org/eclipsefdn/emo-team/iplab/-/issues)
+
+Click `new issue`,
+
+Title: "project/ecd.theia/-/vscode-builtin-extensions/\<version\>"
+
+e.g.:
+
+Title: `project/ecd.theia/-/vscode-builtin-extensions/1.72.2`
+
+Description -> "Choose a template": `vet-third-party`
+
+Follow the instructions of the top of the template, and start to fill-in the content. Take inspiration: 
+
+#### Description
+
+```markdown
+Project: [ecd.theia](https://projects.eclipse.org/projects/ecd.theia)
+
+Eclipse Theia requires a set of almost 100 `VS Code` extensions that are built and distributed along with it (so-called "_vscode built-in extensions_"). We build/package them ourselves, to be used in Theia-based applications, from the `VS Code` repository, and then publish them individually to [Open VSX](https://openvsx.org). We do not modify the extensions, other than a couple of very minor adaptations, to make them suitable to work as standalone extensions.
+```
+
+##### Example of "Basic Information"
+
+We will produce a source archive for the built-ins we want to publish and attach it to the IP ticket, for the IP team to analyze.
+```bash
+TODO
+```
+
+
+```markdown
+# Basic Information
+  - License: MIT
+  - Copyright Holder: Microsoft
+  - [Git repository](https://github.com/microsoft/vscode/tree/1.70.2/extensions)
+  - [Binary]()
+  - [Full Source](https://github.com/microsoft/vscode/archive/refs/tags/1.70.2.zip)
+  - [Source](https://gitlab.eclipse.org/eclipsefdn/emo-team/iplab/uploads/208eb6fb7ce591def2192f56c799e445/vscode-builtin-extensions-1.70.2.tar.gz)
+```
 
 
 #### Details: IP Check tickets automatically opened by dash-licenses
