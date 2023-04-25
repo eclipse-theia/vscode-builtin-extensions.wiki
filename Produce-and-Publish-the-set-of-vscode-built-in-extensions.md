@@ -102,9 +102,29 @@ Eclipse Theia requires a set of almost 100 `VS Code` extensions that are built a
 
 We will produce a source archive for the built-ins we want to publish and attach it to the IP ticket, for the IP team to analyze.
 ```bash
-TODO
+# only keep sources, not build artifacts
+vscode-builtin-extensions/vscode/extensions$ git clean -ffdx
+# clean-upo test content
+vscode-builtin-extensions/vscode/extensions$ find -iname 'test' -execdir rm -rf {} \;
+vscode-builtin-extensions/vscode/extensions$  rm -rf ./vscode-colorize-tests
+vscode-builtin-extensions/vscode/extensions$ cd ..
+vscode-builtin-extensions/vscode$ tar czvf vscode-builtin-extensions-1.72.2.tar.gz ./extensions/
+
 ```
 
+`vscode-builtin-extensions-1.72.2.tar.gz` is the archive to attach to the IP check ticket.
+
+Copy the file somewhere handy. Open a file navigator and find the archive. Drag it to the browser tab where the IP ticket is being composed, in the description of the ticket. It will look like: 
+```markdown
+[vscode-builtin-extensions-1.72.2.tar.gz](/uploads/1494b604e895696df3cc848eff744973/vscode-builtin-extensions-1.72.2.tar.gz)
+```
+
+Go into preview more dans copy the link. It will be something like:
+```html
+https://gitlab.eclipse.org/eclipsefdn/emo-team/iplab/uploads/1494b604e895696df3cc848eff744973/vscode-builtin-extensions-1.72.2.tar.gz
+```
+
+Use this URL for the `Source` field in the basic informtion section:
 
 ```markdown
 # Basic Information
@@ -113,7 +133,7 @@ TODO
   - [Git repository](https://github.com/microsoft/vscode/tree/1.70.2/extensions)
   - [Binary]()
   - [Full Source](https://github.com/microsoft/vscode/archive/refs/tags/1.70.2.zip)
-  - [Source](https://gitlab.eclipse.org/eclipsefdn/emo-team/iplab/uploads/208eb6fb7ce591def2192f56c799e445/vscode-builtin-extensions-1.70.2.tar.gz)
+  - [Source](https://gitlab.eclipse.org/eclipsefdn/emo-team/iplab/uploads/1494b604e895696df3cc848eff744973/vscode-builtin-extensions-1.72.2.tar.gz)
 ```
 
 
