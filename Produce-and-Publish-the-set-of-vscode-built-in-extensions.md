@@ -1,4 +1,7 @@
 ## The "vscode built-in extensions" - What are they?
+
+TL;DR: Eclipse Theia requires a set of about 80 so-called "_vscode built-in extensions_". We build/package them ourselves, from the MIT-licensed `vscode` repository, and then publish them individually to [Open VSX](https://openvsx.org). We do not modify the extensions, other than a couple of very minor adaptations, to make them suitable to work as standalone extensions.
+
 The "vscode builtins", "vscode built-ins" or "vscode built-in extensions" are a set of extensions whose code resides in the public [vscode repository](https://github.com/microsoft/vscode). They are built along and bundled as a group, in the Visual Studio Code product as well as in products based on `Code OSS` and derivatives such as [VSCodium](https://github.com/VSCodium/vscodium). As such, they are not made available as individual `.vsix` packages, for use in other IDE applications, outside of the `vscode` family. This is why we have this repo here - to build, package and individually publish, the various built-in extensions.
 
 Every sub-folder of `vscode/extensions/` is one built-in vscode extension (with a couple of exceptions like `node_modules` after a build):
@@ -95,7 +98,7 @@ Follow the instructions of the top of the template, and start to fill-in the con
 ```markdown
 Project: [ecd.theia](https://projects.eclipse.org/projects/ecd.theia)
 
-Eclipse Theia requires a set of almost 100 `VS Code` extensions that are built and distributed along with it (so-called "_vscode built-in extensions_"). We build/package them ourselves, to be used in Theia-based applications, from the `VS Code` repository, and then publish them individually to [Open VSX](https://openvsx.org). We do not modify the extensions, other than a couple of very minor adaptations, to make them suitable to work as standalone extensions.
+For more information about `vscode built-in extensions` please see: https://github.com/eclipse-theia/vscode-builtin-extensions/wiki/Produce-and-Publish-the-set-of-vscode-built-in-extensions
 ```
 
 ##### Example of "Basic Information"
