@@ -1,5 +1,24 @@
 # Produce and Publish the set of vscode built in extensions
 
+- [Produce and Publish the set of vscode built in extensions](#produce-and-publish-the-set-of-vscode-built-in-extensions)
+  - [The "vscode built-in extensions" - What are they?](#the-vscode-built-in-extensions---what-are-they)
+    - [What features built-ins contribute](#what-features-built-ins-contribute)
+  - [Using the built-ins in Theia-based applications](#using-the-built-ins-in-theia-based-applications)
+  - [3PP IP / Security](#3pp-ip--security)
+    - [3PP License Check](#3pp-license-check)
+      - [3PP License check using `dash-licenses`](#3pp-license-check-using-dash-licenses)
+      - [Details: IP Check ticket for a new version of the built-ins](#details-ip-check-ticket-for-a-new-version-of-the-built-ins)
+      - [Description](#description)
+        - [Example of "Basic Information"](#example-of-basic-information)
+        - [Result](#result)
+      - [Details: IP Check tickets automatically opened by dash-licenses](#details-ip-check-tickets-automatically-opened-by-dash-licenses)
+    - [3PP Vulnerability Audit](#3pp-vulnerability-audit)
+  - [Producing the Built-ins](#producing-the-built-ins)
+  - [Local testing](#local-testing)
+  - [Publishing to openvsx.org](#publishing-to-openvsxorg)
+  - [Tracking _Proposed API_ used in the built-ins](#tracking-proposed-api-used-in-the-built-ins)
+    - [Proposed API in Theia](#proposed-api-in-theia)
+
 ## The "vscode built-in extensions" - What are they?
 
 TL;DR: Eclipse Theia requires a set of about 80 so-called "_vscode built-in extensions_". We build/package them ourselves, from the MIT-licensed `vscode` repository, and then publish them individually to [Open VSX](https://openvsx.org). We do not modify the extensions, other than a couple of very minor adaptations, to make them suitable to work as standalone extensions.
@@ -382,3 +401,167 @@ git push -f origin ovsx-publish
 ```
 
 Go in the ["Actions"](https://github.com/eclipse-theia/vscode-builtin-extensions/actions) tab to follow the publishing
+
+## Tracking _Proposed API_ used in the built-ins
+
+New vscode [proposed API](https://code.visualstudio.com/api/advanced-topics/using-proposed-api) seem to often first be introduced in built-in extensions. Other, non built-in extensions, are not allowed to use proposed API without serious consequences: not allowed published on the Visual Studio Marketplace and if otherwise distributed, cannot be used in vanilla `Visual Studio Code`. Instead the cutting-edge `insiders` distribution of vscode must be used.
+
+```text
+"They [proposed API] are subject to change, only available in Insiders distribution and cannot be used in published extensions."
+```
+
+The built-ins by-pass the Marketplace restriction because they are bundled with vscode and derivative products. They are permitted to use proposed API.
+
+### Proposed API in Theia
+
+In Theia we have at least stubs for most proposed API. We are currently missing a few relatively recent ones. If we want to continue to benefit from the features offered by recent built-ins from vscode, we have to keep pace, and implement some workable version of the used proposed API. We also must be ready to adapt if the API changes, which is not unlikely over several releases. We must also follow when Proposed API becomes solid API, with or without modifications from its recent Proposed version.
+
+How to more formally handle the proposed API is under [community discussion](https://github.com/eclipse-theia/theia/discussions/12450). This affects compatibility of built-ins we produce, when run in Theia-based applications.
+
+Here's how to see the proposed API used by each built-in:
+
+```bash
+# list proposed API used in built-ins:
+vscode-builtin-extensions$ git submodule foreach "grep -irn enabledApiProposals --include=package.json | cut -d ':' -f 1 | xargs jq --raw-output '{filename: input_filename, enabledApiProposals: .enabledApiProposals}'"
+
+# save to file for comparison with other versions
+vscode-builtin-extensions$ git submodule foreach "grep -irn enabledApiProposals --include=package.json | cut -d ':' -f 1 | xargs jq --raw-output '{filename: input_filename, enabledApiProposals: .enabledApiProposals}'" > ./vscode-builtins-enabled-proposals-1.72.2.txt
+```
+
+See below, the output for `1.72.2`. A couple of proposed API were found to be missing during out tests - Going through the list systematically, making sure our version of each API works well enough, and adapting to new or modified API each vscode release, would be the solid way to go.
+
+```JSON
+Entering 'vscode'
+{
+  "filename": "extensions/vscode-test-resolver/package.json",
+  "enabledApiProposals": [
+    "resolvers"
+  ]
+}
+{
+  "filename": "extensions/git/package.json",
+  "enabledApiProposals": [
+    "diffCommand",
+    "contribEditorContentMenu",
+    "contribViewsWelcome",
+    "editSessionIdentityProvider",
+    "scmActionButton",
+    "scmSelectedProvider",
+    "scmValidation",
+    "tabInputTextMerge",
+    "timeline",
+    "contribMergeEditorMenus"
+  ]
+}
+{
+  "filename": "extensions/html-language-features/package.json",
+  "enabledApiProposals": [
+    "extensionsAny"
+  ]
+}
+{
+  "filename": "extensions/github/package.json",
+  "enabledApiProposals": [
+    "contribShareMenu",
+    "contribEditSessions"
+  ]
+}
+{
+  "filename": "extensions/github-authentication/package.json",
+  "enabledApiProposals": [
+    "extensionLog"
+  ]
+}
+{
+  "filename": "extensions/ipynb/package.json",
+  "enabledApiProposals": [
+    "documentPaste",
+    "diffContentOptions"
+  ]
+}
+{
+  "filename": "extensions/typescript-language-features/package.json",
+  "enabledApiProposals": [
+    "resolvers",
+    "workspaceTrust",
+    "workspaceEditIsRefactoring"
+  ]
+}
+{
+  "filename": "extensions/markdown-language-features/package.json",
+  "enabledApiProposals": [
+    "documentPaste"
+  ]
+}
+{
+  "filename": "extensions/debug-server-ready/package.json",
+  "enabledApiProposals": [
+    "terminalDataWriteEvent"
+  ]
+}
+{
+  "filename": "extensions/search-result/package.json",
+  "enabledApiProposals": [
+    "documentFiltersExclusive"
+  ]
+}
+{
+  "filename": "extensions/vscode-api-tests/package.json",
+  "enabledApiProposals": [
+    "authSession",
+    "contribViewsRemote",
+    "customEditorMove",
+    "diffCommand",
+    "documentFiltersExclusive",
+    "editorInsets",
+    "extensionRuntime",
+    "extensionsAny",
+    "externalUriOpener",
+    "fileSearchProvider",
+    "findTextInFiles",
+    "fsChunks",
+    "notebookCellExecutionState",
+    "notebookContentProvider",
+    "notebookControllerKind",
+    "notebookDebugOptions",
+    "notebookDeprecated",
+    "notebookLiveShare",
+    "notebookMessaging",
+    "notebookMime",
+    "portsAttributes",
+    "quickPickSortByLabel",
+    "resolvers",
+    "scmActionButton",
+    "scmSelectedProvider",
+    "scmValidation",
+    "taskPresentationGroup",
+    "terminalDataWriteEvent",
+    "terminalDimensions",
+    "envShellEvent",
+    "testCoverage",
+    "testObserver",
+    "textSearchProvider",
+    "timeline",
+    "tokenInformation",
+    "treeItemCheckbox",
+    "treeViewReveal",
+    "workspaceTrust",
+    "telemetry",
+    "localization"
+  ]
+}
+{
+  "filename": "extensions/simple-browser/package.json",
+  "enabledApiProposals": [
+    "externalUriOpener"
+  ]
+}
+{
+  "filename": "extensions/microsoft-authentication/package.json",
+  "enabledApiProposals": [
+    "idToken",
+    "extensionLog"
+  ]
+}
+
+```
