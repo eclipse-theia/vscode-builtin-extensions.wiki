@@ -428,7 +428,12 @@ vscode-builtin-extensions$ git submodule foreach "grep -irn enabledApiProposals 
 vscode-builtin-extensions$ git submodule foreach "grep -irn enabledApiProposals --include=package.json | cut -d ':' -f 1 | xargs jq --raw-output '{filename: input_filename, enabledApiProposals: .enabledApiProposals}'" > ./vscode-builtins-enabled-proposals-1.72.2.txt
 ```
 
-See below, the output for `1.72.2`. A couple of proposed API were found to be missing during out tests - Going through the list systematically, making sure our version of each API works well enough, and adapting to new or modified API each vscode release, would be the solid way to go.
+See below, the output for `1.72.2`. A couple of proposed API were found to be missing during our tests:
+
+- [vscode.proposed.documentPaste.d.ts](https://github.com/microsoft/vscode/blob/main/src/vscode-dts/vscode.proposed.documentPaste.d.ts), [vscode blog post](https://code.visualstudio.com/updates/v1_68#_copy-paste-api), [Theia issue](https://github.com/eclipse-theia/theia/issues/12430)
+- [vscode.proposed.editSessionIdentityProvider.d.ts](https://github.com/microsoft/vscode/blob/main/src/vscode-dts/vscode.proposed.editSessionIdentityProvider.d.ts), [Theia issue](https://github.com/eclipse-theia/theia/issues/12437)
+
+Going through the list systematically, making sure our version of each API works well enough, and adapting to new or modified API each vscode release, would be the solid way to go.
 
 ```JSON
 Entering 'vscode'
