@@ -414,7 +414,7 @@ The built-ins by-pass the Marketplace restriction because they are bundled with 
 
 ### Proposed API in Theia
 
-In Theia we have at least stubs for most proposed API. We are currently missing a few relatively recent ones. If we want to continue to benefit from the features offered by recent built-ins from vscode, we have to keep pace, and implement some workable version of the used proposed API. We also must be ready to adapt if the API changes, which is not unlikely over several releases. We must also follow when Proposed API becomes solid API, with or without modifications from its recent Proposed version.
+In Theia we have at least stubs for most proposed API, that are used in the built-ins (< 1.72.2) . We are currently missing a few relatively recent ones. If we want to continue to benefit from the features offered by recent built-ins from vscode, we have to keep pace, and implement some workable version of the used proposed API. We also must be ready to adapt if the API changes, which is not unlikely over several releases. We must also follow when Proposed API becomes solid API, with or without modifications from its recent Proposed version.
 
 How to more formally handle the proposed API is under [community discussion](https://github.com/eclipse-theia/theia/discussions/12450). This affects compatibility of built-ins we produce, when run in Theia-based applications.
 
