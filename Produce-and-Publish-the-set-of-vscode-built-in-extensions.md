@@ -404,19 +404,27 @@ Go in the ["Actions"](https://github.com/eclipse-theia/vscode-builtin-extensions
 
 ## Tracking _Proposed API_ used in the built-ins
 
-New vscode [proposed API](https://code.visualstudio.com/api/advanced-topics/using-proposed-api) seem to often first be introduced in built-in extensions. Other, non built-in extensions, are not allowed to use proposed API without serious consequences: not allowed published on the Visual Studio Marketplace and if otherwise distributed, cannot be used in vanilla `Visual Studio Code`. Instead, the cutting-edge `Insiders` distribution of vscode must allegedly be used (as per documentation above - the requirement is not mentioned in other places in the documentation, so we are not sure).
+New vscode [proposed API](https://code.visualstudio.com/api/advanced-topics/using-proposed-api) seem to often first be introduced in built-in extensions. Other, non built-in extensions, are not allowed to use proposed API without serious consequences: not allowed published on the Visual Studio Marketplace and if otherwise distributed, cannot be used in vanilla `Visual Studio Code`. Instead, the cutting-edge `Insiders` distribution of vscode must (allegedly) be used (as per documentation above - the requirement is not mentioned in other places in the documentation, so we are not sure).
 
 >_"They [proposed API] are subject to change, only available in Insiders distribution and cannot be used in published extensions."_
 
-The built-ins by-pass the Marketplace restriction because they are bundled with vscode and derivative products. They are permitted to use proposed API.
+This brings the potential need for some tracking to happen, regarding built-ins and proposed API. So far, we have noticed very obvious cases built-ins not working in Theia apps, often because they fail during activation and are rendered useless after. However some more subtle use of incompatible proposed API can occur, e.g. only triggered in a special context. In consequence, it might be good to:
+
+- do a deep pass, checking that all the currently used proposed API in the built-ins is in-line with what the code expects.
+  - take note whether each proposed API is fully implemented or stubbed
+- catch-up to current proposed API, adding stubs or implementations as needed.
+- once we have caught-up, update monthly to follow most recent changes in vscode
+- produce the built-ins of corresponding version - they should work with the current version of Theia. Most will keep on working with future versions of Theia, unless some proposed API is changed in the meantime.
 
 ### Proposed API in Theia
 
 In Theia we have at least stubs for most proposed API, that are used in the built-ins (< 1.72.2) . We are currently missing a few relatively recent ones. If we want to continue to benefit from the features offered by recent built-ins from vscode, we have to keep pace, and implement some workable version of the used proposed API. We also must be ready to adapt if the API changes, which is not unlikely over several releases. We must also follow when Proposed API becomes solid API, with or without modifications from its recent Proposed version.
 
-How to more formally handle the proposed API is under [community discussion](https://github.com/eclipse-theia/theia/discussions/12450). This affects compatibility of built-ins we produce, when run in Theia-based applications.
+In vscode and derivatives, they have us at an advantage here - since the built-ins are always built and bundled with `vscode`, they will be aligned with how this API is used in the built-ins.  There is no chance for "de-synchronization" between the built-ins and the Proposed API. In Theia applications, we do not have that luxury; rather we need to make sure that the built-ins, used a given version of the Theia framework, will find resolution to the API they are using, including proposed API.
 
-Here's how to see the proposed API used by each built-in:
+How to more formally handle proposed API in Theia is under [community discussion](https://github.com/eclipse-theia/theia/discussions/12450). This affects compatibility of built-ins we produce, when run in Theia-based applications.
+
+Here's how to see the proposed API used by each built-in of a given version:
 
 ```bash
 # list proposed API used in built-ins:
