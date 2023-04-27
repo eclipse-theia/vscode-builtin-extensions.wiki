@@ -404,11 +404,9 @@ Go in the ["Actions"](https://github.com/eclipse-theia/vscode-builtin-extensions
 
 ## Tracking _Proposed API_ used in the built-ins
 
-New vscode [proposed API](https://code.visualstudio.com/api/advanced-topics/using-proposed-api) seem to often first be introduced in built-in extensions. Other, non built-in extensions, are not allowed to use proposed API without serious consequences: not allowed published on the Visual Studio Marketplace and if otherwise distributed, cannot be used in vanilla `Visual Studio Code`. Instead the cutting-edge `insiders` distribution of vscode must be used.
+New vscode [proposed API](https://code.visualstudio.com/api/advanced-topics/using-proposed-api) seem to often first be introduced in built-in extensions. Other, non built-in extensions, are not allowed to use proposed API without serious consequences: not allowed published on the Visual Studio Marketplace and if otherwise distributed, cannot be used in vanilla `Visual Studio Code`. Instead, the cutting-edge `Insiders` distribution of vscode must allegedly be used (as per documentation above - the requirement is not mentioned in other places in the documentation, so we are not sure).
 
-```text
-"They [proposed API] are subject to change, only available in Insiders distribution and cannot be used in published extensions."
-```
+>_"They [proposed API] are subject to change, only available in Insiders distribution and cannot be used in published extensions."_
 
 The built-ins by-pass the Marketplace restriction because they are bundled with vscode and derivative products. They are permitted to use proposed API.
 
@@ -424,7 +422,7 @@ Here's how to see the proposed API used by each built-in:
 # list proposed API used in built-ins:
 vscode-builtin-extensions$ git submodule foreach "grep -irn enabledApiProposals --include=package.json | cut -d ':' -f 1 | xargs jq --raw-output '{filename: input_filename, enabledApiProposals: .enabledApiProposals}'"
 
-# save to file for comparison with other versions
+# save the output to a file for later comparison with other versions
 vscode-builtin-extensions$ git submodule foreach "grep -irn enabledApiProposals --include=package.json | cut -d ':' -f 1 | xargs jq --raw-output '{filename: input_filename, enabledApiProposals: .enabledApiProposals}'" > ./vscode-builtins-enabled-proposals-1.72.2.txt
 ```
 
