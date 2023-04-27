@@ -415,6 +415,7 @@ This brings the potential need for some tracking to happen, regarding built-ins 
 - catch-up to current proposed API, adding stubs or implementations as needed.
 - once we have caught-up, update monthly to follow most recent changes in vscode
 - produce the built-ins of corresponding version - they should work with the current version of Theia. Most will keep on working with future versions of Theia, unless some proposed API is changed in the meantime.
+- consider plan to replace stubbed proposed API, that we know is used in the built-ins, with a proper implementation.
 
 ### Proposed API in Theia
 
