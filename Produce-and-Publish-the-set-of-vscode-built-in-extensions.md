@@ -397,7 +397,10 @@ note: this requires write permission in upstream repo, i.e. being a committer
 git checkout ovsx-publish
 git push origin ovsx-publish 
 # if will probably fail because we already have an old version on that branch upstream. Use the force:
-git push -f origin ovsx-publish 
+git push -f origin ovsx-publish
+# for posterity, keep a copy of the publish branch. This way we can later know what exactly was published
+git branch old-ovsx-publish-1.72.0
+git push origin old-ovsx-publish-1.72.0
 ```
 
 Go in the ["Actions"](https://github.com/eclipse-theia/vscode-builtin-extensions/actions) tab to follow the publishing
